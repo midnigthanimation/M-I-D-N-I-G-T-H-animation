@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDNIGHT — Direção & Edição</title>
+<meta name="description" content="MIDNIGHT — Direção e edição de anúncios e motion. Portfólio selecionado.">
+
+<!-- ========================================================= -->
+<!-- COMO USAR:                                                  -->
+<!-- 1. Troque "SEU NOME" e os textos entre [colchetes]           -->
+<!-- 2. Troque os vídeos de exemplo (var(--poster)) pelos seus    -->
+<!-- 3. Suba este arquivo como index.html num repositório GitHub  -->
+<!--    e ative o GitHub Pages nas configurações do repo          -->
+<!-- ========================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Lato:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Paleta MIDNIGHT */
+    --bg:        #172731; /* azul-marinho quase preto */
+    --bg-panel:  #1e3140; /* leve variação, painéis */
+    --line:      #2c4152;
+    --text:      #f3f4f5;
+    --text-mute: #8fa3ae;
+    --brass:     #f4be18; /* dourado — acento principal */
+    --brass-dim: #b9910f;
+    --teal:      #f59d00; /* laranja — acento secundário / hover */
+
+    --display: "Montserrat", sans-serif;
+    --body:    "Lato", sans-serif;
+    --mono:    "JetBrains Mono", monospace;
+
+    --maxw: 1240px;
+    --pad: clamp(20px, 5vw, 72px);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img,video{ display:block; max-width:100%; }
+  ::selection{ background:var(--brass); color:#0e0d0b; }
+  :focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding-inline:var(--pad); }
+
+  /* ---------- scroll timeline bar ---------- */
+  #timeline{
+    position:fixed; top:0; left:0; height:3px; width:100%;
+    background:var(--line); z-index:100;
+  }
+  #timeline span{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg,var(--brass-dim),var(--brass));
+    transition:width .08s linear;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:3px; left:0; right:0; z-index:90;
+    background:linear-gradient(to bottom, rgba(14,13,11,.85), transparent);
+    padding:22px var(--pad);
+  }
+  nav{
+    max-width:var(--maxw); margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono); font-size:13px; letter-spacing:.08em;
+    color:var(--text);
+  }
+  .logo span{ color:var(--brass); }
+  .navlinks{ display:flex; gap:32px; font-size:13px; letter-spacing:.04em; }
+  .navlinks a{
+    color:var(--text-mute); position:relative; padding-bottom:4px;
+    transition:color .2s;
+  }
+  .navlinks a:hover{ color:var(--text); }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--brass); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  @media (max-width:640px){ .navlinks{ display:none; } }
+
+  /* ---------- hero ---------- */
+  #hero{
+    position:relative; min-height:100svh;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:var(--pad); padding-bottom:80px;
+    isolation:isolate;
+  }
+  #hero-bg{
+    position:absolute; inset:0; z-index:-2;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(244,190,24,.16), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(245,157,0,.10), transparent 50%),
+      #172731;
+    /* Troque por: background:url('seu-frame.jpg') center/cover; ou um <video> de fundo */
+  }
+  #hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to top, var(--bg) 0%, transparent 45%);
+  }
+  .tc{
+    font-family:var(--mono); font-size:12px; color:var(--text-mute);
+    letter-spacing:.1em; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .tc .dot{ width:6px; height:6px; border-radius:50%; background:var(--brass); animation:pulse 1.6s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+
+  h1.hero-title{
+    font-family:var(--display); font-weight:800; text-transform:uppercase;
+    font-size:clamp(2.2rem, 6.4vw, 4.8rem); line-height:1.02;
+    max-width:15ch; letter-spacing:-.01em;
+  }
+  h1.hero-title em{ font-style:normal; color:var(--brass); }
+
+  .hero-sub{
+    margin-top:28px; max-width:44ch; color:var(--text-mute);
+    font-size:clamp(15px,1.6vw,18px);
+  }
+  .hero-cta{
+    margin-top:40px; display:inline-flex; align-items:center; gap:12px;
+    font-family:var(--mono); font-size:13px; letter-spacing:.06em;
+    padding:14px 22px; border:1px solid var(--line); border-radius:2px;
+    transition:border-color .25s, background .25s;
+    width:fit-content;
+  }
+  .hero-cta:hover{ border-color:var(--brass); background:rgba(244,190,24,.08); }
+  .hero-cta svg{ transition:transform .25s; }
+  .hero-cta:hover svg{ transform:translateX(4px); }
+
+  /* ---------- section scaffolding ---------- */
+  section{ padding:min(140px, 14vw) var(--pad) 0; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.12em;
+    color:var(--brass); display:flex; align-items:center; gap:14px;
+    margin-bottom:28px;
+  }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .section-title{
+    font-family:var(--display); font-weight:700; text-transform:uppercase;
+    font-size:clamp(1.5rem,2.9vw,2.3rem);
+    max-width:18ch; line-height:1.2; margin-bottom:20px; letter-spacing:-.005em;
+  }
+  .section-title em{ font-style:normal; color:var(--brass); }
+
+  /* ---------- about ---------- */
+  #about .grid{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:start;
+  }
+  @media (max-width:820px){ #about .grid{ grid-template-columns:1fr; } }
+  #about p{ color:var(--text-mute); font-size:16px; max-width:52ch; margin-top:6px; }
+
+  .stats{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin-top:12px;
+  }
+  .stat{ background:var(--bg); padding:26px 22px; }
+  .stat .num{
+    font-family:var(--mono); font-size:clamp(1.6rem,3vw,2.1rem); color:var(--text);
+    display:block;
+  }
+  .stat .num small{ color:var(--brass); font-size:.55em; }
+  .stat .label{ font-size:12px; color:var(--text-mute); letter-spacing:.04em; margin-top:6px; display:block; }
+
+  .clients{
+    margin-top:56px; padding-top:28px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:14px 36px;
+    font-family:var(--mono); font-size:13px; color:var(--text-mute); letter-spacing:.06em;
+  }
+
+  /* ---------- work: contact sheet ---------- */
+  #work{ padding-bottom:20px; }
+  .sheet{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line); margin-top:10px;
+  }
+  @media (max-width:900px){ .sheet{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .sheet{ grid-template-columns:1fr; } }
+
+  .frame{
+    position:relative; background:var(--bg-panel);
+    aspect-ratio:4/5; overflow:hidden; cursor:pointer;
+    background-size:cover; background-position:center;
+  }
+  .frame::before{ /* sprocket strip */
+    content:""; position:absolute; top:0; left:0; right:0; height:14px;
+    background-image:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 16px);
+    background-color:rgba(0,0,0,.5); z-index:2;
+  }
+  .frame .shade{
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.15) 40%, transparent 70%);
+    z-index:1;
+  }
+  .frame .meta{
+    position:absolute; left:0; right:0; bottom:0; padding:18px; z-index:2;
+  }
+  .frame .tag{
+    font-family:var(--mono); font-size:11px; color:var(--brass);
+    letter-spacing:.08em; display:block; margin-bottom:6px;
+  }
+  .frame .title{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:-.01em; }
+  .frame .play{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(.8);
+    width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.5);
+    display:flex; align-items:center; justify-content:center; z-index:2;
+    opacity:0; transition:opacity .25s, transform .25s;
+  }
+  .frame:hover .play{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+  .frame:hover .shade{ background:linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.1) 75%); }
+
+  /* ---------- contact ---------- */
+  #contact{ padding-bottom:120px; }
+  .contact-box{
+    border-top:1px solid var(--line); padding-top:48px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px;
+  }
+  .contact-links{ display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:14px; }
+  .contact-links a{ color:var(--text-mute); transition:color .2s; }
+  .contact-links a:hover{ color:var(--brass); }
+  .status{
+    display:flex; align-items:center; gap:8px; font-family:var(--mono);
+    font-size:12px; color:var(--text-mute); letter-spacing:.06em;
+  }
+  .status .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); }
+
+  footer{
+    padding:26px var(--pad) 40px; display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:11px; color:var(--text-mute);
+    border-top:1px solid var(--line); flex-wrap:wrap; gap:10px;
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .tc .dot{ animation:none; }
+  }
+
+  /* ---------- intro / leader de filme ---------- */
+  #intro{
+    position:fixed; inset:0; z-index:200;
+    background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    animation: intro-out .6s ease 1.4s forwards;
+  }
+  #intro-logo{
+    width:min(340px, 60vw);
+    opacity:0;
+    animation: intro-in .8s ease .15s forwards;
+  }
+  @keyframes intro-in{
+    from{ opacity:0; transform:scale(.94); }
+    to{ opacity:1; transform:scale(1); }
+  }
+  @keyframes intro-out{
+    to{ opacity:0; visibility:hidden; pointer-events:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #intro{ animation:none; opacity:0; visibility:hidden; pointer-events:none; }
+    #intro-logo{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <img src="assets/logo.svg" alt="MIDNIGHT animation" id="intro-logo">
+</div>
+
+<div id="timeline"><span></span></div>
+
+<header>
+  <nav>
+    <a href="#hero" class="logo">
+      <img src="assets/logo-mark.svg" alt="MIDNIGHT animation" style="height:26px; width:auto; display:block;">
+    </a>
+    <div class="navlinks">
+      <a href="#work">Trabalhos</a>
+      <a href="#about">Sobre</a>
+      <a href="#contact">Contato</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div class="tc"><span class="dot"></span> REC · 00:00:00:00</div>
+  <h1 class="hero-title">Direção e edição<br>que levam até o <em>reveal</em>.</h1>
+  <p class="hero-sub">
+    MIDNIGHT — direção e edição de anúncios e motion. Roteiro, plano e corte pensados
+    pra sustentar uma ideia do primeiro ao último segundo.
+  </p>
+  <a href="#work" class="hero-cta">
+    Ver trabalhos
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg>
+  </a>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="eyebrow">SOBRE</div>
+  <div class="grid reveal">
+    <div>
+      <h2 class="section-title">Motion com <em>briefing</em> por trás.</h2>
+      <p>
+        [Escreva aqui 2-3 frases sobre seu processo: como você parte de estratégia/persona/funil
+        antes de pensar em plano e corte. Ex: "Trabalho a direção e a edição de anúncios pensando
+        primeiro no público e na dor que a peça precisa resolver — o resto é execução."]
+      </p>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat">
+          <span class="num">1000<small>+</small></span>
+          <span class="label">ANÚNCIOS PRODUZIDOS</span>
+        </div>
+        <div class="stat">
+          <span class="num">02<small>ANOS</small></span>
+          <span class="label">DE OPERAÇÃO CONTÍNUA</span>
+        </div>
+        <div class="stat">
+          <span class="num">01</span>
+          <span class="label">DIREÇÃO + EDIÇÃO PONTA A PONTA</span>
+        </div>
+        <div class="stat">
+          <span class="num">∞</span>
+          <span class="label">VERSÕES ATÉ FICAR CERTO</span>
+        </div>
+      </div>
+      <div class="clients">
+        <span>STLFLIX</span>
+        <span>[CLIENTE]</span>
+        <span>[CLIENTE]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORK ===================== -->
+<section id="work">
+  <div class="eyebrow">TRABALHOS SELECIONADOS</div>
+  <h2 class="section-title reveal">Uma folha de contato<br>dos <em>últimos cortes</em>.</h2>
+
+  <div class="sheet reveal">
+    <!-- Repita este bloco pra cada vídeo. Troque a imagem/poster e o link. -->
+    <a class="frame" style="background-image:url('https://placehold.co/600x750/1e3140/f4be18?text=Poster+01')" href="#" target="_blank">
+      <div class="shade"></div>
+      <div class="play">▶</div>
+      <div class="meta">
+        <span class="tag">ANÚNCIO · STLFLIX</span>
+        <span class="title">Jornada Maker</span>
+      </div>
+    </a>
+    <a class="frame" style="background-image:url('https://placehold.co/600x750/1e3140/f59d00?text=Poster+02')" href="#" target="_blank">
+      <div class="shade"></div>
+      <div class="play">▶</div>
+      <div class="meta">
+        <span class="tag">MOTION · [CLIENTE]</span>
+        <span class="title">[Nome do projeto]</span>
+      </div>
+    </a>
+    <a class="frame" style="background-image:url('https://placehold.co/600x750/1e3140/8fa3ae?text=Poster+03')" href="#" target="_blank">
+      <div class="shade"></div>
+      <div class="play">▶</div>
+      <div class="meta">
+        <span class="tag">ANÚNCIO · [CLIENTE]</span>
+        <span class="title">[Nome do projeto]</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="eyebrow">CONTATO</div>
+  <h2 class="section-title reveal">Aberto pra novos<br><em>projetos e parcerias</em>.</h2>
+
+  <div class="contact-box reveal">
+    <div class="contact-links">
+      <a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
+      <a href="https://linkedin.com/in/seuperfil" target="_blank">LinkedIn ↗</a>
+      <a href="https://instagram.com/seuperfil" target="_blank">Instagram ↗</a>
+    </div>
+    <div class="status"><span class="dot"></span> DISPONÍVEL PARA PROJETOS</div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 MIDNIGHT — Direção & Edição</span>
+  <span>Baseado no Rio de Janeiro · Atendimento remoto</span>
+</footer>
+
+<script>
+  // barra de progresso = "linha do tempo"
+  const bar = document.querySelector('#timeline span');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
